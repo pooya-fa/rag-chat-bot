@@ -1,0 +1,17 @@
+services:
+  qdrant:
+    image: qdrant/qdrant
+    container_name: qdrant_chat_bot
+    restart: unless-stopped
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - ./qdrant_storage:/qdrant/storage
+
+  redis:
+    image: redis:7-alpine
+    container_name: redis_chat_bot
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
